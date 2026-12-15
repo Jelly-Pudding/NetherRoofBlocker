@@ -5,6 +5,8 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
+import org.bukkit.block.BlockSupport;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -13,7 +15,9 @@ import java.util.Set;
 
 public class NetherRoofListener extends BukkitRunnable {
 
-    private static final int NETHER_ROOF_Y = 128;
+    // A rider sits up to 0.6 below a boat or minecart that rests on the roof at 128.
+    // Under an intact roof nobody's feet reach 127.
+    private static final int NETHER_ROOF_Y = 127;
     private static final int SEARCH_START_Y = 120;
     private static final int MAX_HORIZONTAL_SEARCH = 5;
 
@@ -77,7 +81,8 @@ public class NetherRoofListener extends BukkitRunnable {
             }
         }
 
-        return world.getSpawnLocation();
+        // Nothing safe nearby. The next pass tries again from wherever the player is then.
+        return null;
     }
 
     private Location findSafeY(World world, int x, int z) {
@@ -102,7 +107,8 @@ public class NetherRoofListener extends BukkitRunnable {
     }
 
     private boolean isSafeToStandOn(Block block) {
-        Material type = block.getType();
-        return type.isSolid() && !unsafeBlocks.contains(type);
+        // A sign or an open trapdoor counts as solid and a player falls straight through it.
+        return block.getBlockData().isFaceSturdy(BlockFace.UP, BlockSupport.FULL)
+                && !unsafeBlocks.contains(block.getType());
     }
 }

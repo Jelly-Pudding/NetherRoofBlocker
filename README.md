@@ -5,6 +5,7 @@
 - Automatically detects players on the Nether roof (Y >= 128).
 - Teleports players to a safe location below the bedrock ceiling.
 - Searches nearby coordinates if no safe spot is found directly below.
+- Leaves the player where they are when nothing safe is close by and looks again a few seconds later.
 - Configurable unsafe blocks to avoid when finding safe locations.
 - Toggle command to enable/disable blocking at runtime.
 
